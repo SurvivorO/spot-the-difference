@@ -14,7 +14,7 @@ A browser-based "Spot the Difference" game built with vanilla HTML, CSS, and Jav
 
 ## 🚀 Live Demo
 
-[Play the game here](#) *(Add your Vercel deployment URL)*
+[Play the game here](https://spot-the-difference-peach.vercel.app/?level=level1)
 
 ## 📁 Project Structure
 
@@ -170,7 +170,7 @@ This project was created as a recruitment assignment for Eklavya.
 
 ## 👤 Author
 
-[Your Name]
+Harshit
 
 ## 🙏 Acknowledgments
 
