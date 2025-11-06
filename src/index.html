@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sample Page</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="header">
+        <h1 class="branding">SPOT THE DIFFERENCE</h1>
+        <img src="assets/eklavya-logo.png" alt="Eklavya logo" class="branding-logo" />
+    </div>
+
+    <!-- level selector -->
+    <div style="width:90%; max-width:960px; margin:0.5rem auto; display:flex; justify-content:flex-end; gap:8px; align-items:center;">
+      <label style="font-weight:600; font-size:0.95rem;">Level:</label>
+      <select id="levelSelect" style="padding:6px 8px; border-radius:6px;">
+        <option value="level1">Level 1 — Park</option>
+        <option value="level2">Level 2 — Museum</option>
+        <option value="level3">Level 3 — Street</option>
+      </select>
+    </div>
+
+    <div class="main-content">
+        <div class="image-container"></div>
+
+        <div class="game-data">
+            <div id="timer" class="data">00:45</div>
+            <div id="score" class="data">Score: 0</div>
+            <div id="found" class="data">Found: 0/0</div>
+
+            <!-- testing helpers -->
+            <label style="font-size:0.9rem; font-weight:600; margin-top:0.5rem;">
+              <input id="showHints" type="checkbox" /> Show hotspots
+            </label>
+        </div>
+
+        <div class="image-container"></div>
+    </div>
+
+    <div class="misc"><button id="playBtn" class="playbutton">PLAY</button></div>
+    <div class="footer"></div>
+
+    <!-- small script: set selector from URL and change URL on selection -->
+    <script>
+      (function () {
+        const sel = document.getElementById('levelSelect');
+        if (!sel) return;
+        const params = new URLSearchParams(location.search);
+        const level = params.get('level') || 'default';
+        // reflect current param in selector; default if unknown
+        if (Array.from(sel.options).some(o => o.value === level)) sel.value = level;
+        sel.addEventListener('change', () => {
+          const v = sel.value;
+          const p = new URLSearchParams(location.search);
+          if (v === 'default') p.delete('level'); else p.set('level', v);
+          // reload page with new param so app.js loads chosen JSON
+          location.search = p.toString();
+        });
+      })();
+    </script>
+
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SpotDifference — Level Editor</title>
+  <link rel="stylesheet" href="css/settings.css" />
+</head>
+<body>
+  <h1>Level Editor — Spot the Difference</h1>
+
+  <div style="max-width:900px;margin:0 auto;">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
+      <label class="button">Choose Left Image
+        <input id="leftFile" type="file" accept="image/*" style="display:none" />
+      </label>
+
+      <label class="button">Choose Right Image
+        <input id="rightFile" type="file" accept="image/*" style="display:none" />
+      </label>
+
+      <input id="titleInput" placeholder="Level title (optional)" style="flex:1;padding:8px;border-radius:6px;border:1px solid #ccc" />
+
+      <button id="importBtn" class="button">Import JSON</button>
+      <input id="importFile" type="file" accept="application/json" style="display:none" />
+      <button id="exportBtn" class="button">Export JSON</button>
+      <button id="clearBtn" class="button">Clear Boxes</button>
+    </div>
+
+    <div class="image-container" id="previewWrap" style="height:520px;">
+      <!-- left preview (editor) -->
+      <div id="leftPreview" style="position: absolute; left:12px; top:12px; width:48%; height:96%;"></div>
+      <!-- right preview -->
+      <div id="rightPreview" style="position: absolute; right:12px; top:12px; width:48%; height:96%;"></div>
+
+      <!-- canvas overlays are created by the script -->
+    </div>
+
+    <h3 style="margin-top:18px;">Boxes</h3>
+    <div id="boxesList" style="max-width:900px;margin:0 auto;"></div>
+  </div>
+
+  <div class="footer">Use drag on the left image to draw boxes. Import/export uses the same JSON structure as game config.</div>
+
+  <!-- simple upload feedback -->
+  <div id="uploadStatus" style="max-width:900px;margin:8px auto;color:#086;font-weight:600;"></div>
+
+  <script src="js/editor.js" defer></script>
+</body>
+</html>

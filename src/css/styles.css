@@ -1,0 +1,104 @@
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.225rem;
+}
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  align-self: stretch;
+  padding: 0rem 13rem;
+  gap: 10rem;
+}
+.branding {
+  color: #0073b5;
+  font-family: Inter;
+  font-size: 3rem;
+  font-weight: 800;
+}
+.branding-logo{
+    height: 3rem;
+    width: auto;
+    display: inline-block;
+}
+.misc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+}
+.playbutton {
+    background-color: #0073b5;
+    color: white;
+    font-family: Inter;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.playbutton:hover {
+  background-color: #005a8d;
+  transform: scale(1.05);
+}
+
+.playbutton:active {
+  transform: scale(0.98);
+}
+
+.main-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  gap: 5.3125rem;
+  flex: 1 0 0;
+}
+.image-container {
+    width: 24rem;
+    aspect-ratio: 1/1;
+    background-color: #f3f6f9;
+    border-radius: 0.75rem;
+    position: relative;
+    overflow: hidden;
+}
+.image-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* show entire image (no cropping) */
+    object-fit: contain;
+    background: #f3f6f9;
+    border-radius: inherit;
+}
+.spot-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  /* smoother canvas updates */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+.game-data{
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.625rem;
+    
+}
+.data{
+    font-family: Inter;
+    font-size: 3rem;
+    font-weight: 700;
+}
